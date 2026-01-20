@@ -5,8 +5,8 @@
  *
  * font: see http://freedesktop.org/software/fontconfig/fontconfig-user.html
  */
-static char *font = "Liberation Mono:pixelsize=12:antialias=true:autohint=true";
-static int borderpx = 2;
+static char *font = "unscii:pixelsize=16:antialias=false:autohint=false";
+static int borderpx = 0;
 
 /*
  * What program is execed by st depends of these precedence rules:
@@ -177,14 +177,14 @@ static uint forcemousemod = ShiftMask;
 static MouseShortcut mshortcuts[] = {
 	/* mask                 button   function        argument       release */
 	{ XK_ANY_MOD,           Button2, selpaste,       {.i = 0},      1 },
-	{ ShiftMask,            Button4, ttysend,        {.s = "\033[5;2~"} },
+        { ShiftMask,            Button4, kscrollup,      {.f = -1.0} },
+        { ShiftMask,            Button5, kscrolldown,    {.f = -1.0} },
 	{ XK_ANY_MOD,           Button4, ttysend,        {.s = "\031"} },
-	{ ShiftMask,            Button5, ttysend,        {.s = "\033[6;2~"} },
 	{ XK_ANY_MOD,           Button5, ttysend,        {.s = "\005"} },
 };
 
 /* Internal keyboard shortcuts. */
-#define MODKEY Mod1Mask
+#define MODKEY Mod4Mask
 #define TERMMOD (ControlMask|ShiftMask)
 
 static Shortcut shortcuts[] = {
@@ -201,6 +201,13 @@ static Shortcut shortcuts[] = {
 	{ TERMMOD,              XK_Y,           selpaste,       {.i =  0} },
 	{ ShiftMask,            XK_Insert,      selpaste,       {.i =  0} },
 	{ TERMMOD,              XK_Num_Lock,    numlock,        {.i =  0} },
+	{ ShiftMask,            XK_Page_Up,     kscrollup,      {.f = -1.0} },
+	{ ShiftMask,            XK_Page_Down,   kscrolldown,    {.f = -1.0} },
+        { ShiftMask|MODKEY,     XK_J,           kscrollup,      {.f = -0.1} },
+        { ShiftMask|MODKEY,     XK_K,           kscrolldown,    {.f = -0.1} },
+	{ ShiftMask|MODKEY,     XK_K,		kscrollup,      {.f = -0.1} },
+	{ ShiftMask|MODKEY,     XK_J,   	kscrolldown,    {.f = -0.1} },
+
 };
 
 /*
